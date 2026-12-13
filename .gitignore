@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+
+# Raw large source archives (optimized GLB is tracked in public/models/qbert_remaster.glb)
+/qbert_remaster.glb
+/qbert-remaster.zip
+/qbert_remaster.zip
+/QBert_Remaster.usdz
+
+# Android build outputs
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties

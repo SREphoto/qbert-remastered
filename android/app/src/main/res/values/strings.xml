@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Q*bert Remastered</string>
+    <string name="title_activity_main">Q*bert Remastered</string>
+    <string name="package_name">com.qbert.remastered</string>
+    <string name="custom_url_scheme">com.qbert.remastered</string>
+</resources>

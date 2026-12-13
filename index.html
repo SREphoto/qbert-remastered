@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#09060f" />
+    <title>Q*bert Remastered</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Q*bert Remastered 3D Arena"></canvas>
+
+      <!-- Top HUD -->
+      <header class="hud-top" aria-label="Game status">
+        <div class="hud-pill hud-score">
+          <span class="hud-label">SCORE</span>
+          <strong id="hud-score-val" class="hud-value">0</strong>
+        </div>
+
+        <div class="hud-pill hud-level">
+          <span id="hud-level-val" class="hud-value">1-1</span>
+          <span id="hud-rule-tag" class="rule-tag" hidden>2x</span>
+          <div class="target-chip" aria-label="Target tile color">
+            <span class="target-label">TARGET</span>
+            <span id="target-swatch" class="target-swatch"></span>
+          </div>
+        </div>
+
+        <div class="hud-actions">
+          <div class="hud-pill hud-sparks" aria-label="Sparks currency">
+            <span>⚡</span>
+            <strong id="hud-sparks-val" class="hud-value">30</strong>
+          </div>
+          <button
+            id="btn-music"
+            class="icon-btn"
+            type="button"
+            aria-label="Toggle synth music"
+            title="Music"
+          >
+            🎵
+          </button>
+          <button
+            id="btn-mute"
+            class="icon-btn"
+            type="button"
+            aria-label="Toggle sound"
+            title="Sound"
+          >
+            🔊
+          </button>
+          <button
+            id="btn-pause"
+            class="icon-btn"
+            type="button"
+            aria-label="Pause game"
+            title="Pause"
+          >
+            ⏸
+          </button>
+        </div>
+      </header>
+
+      <!-- Secondary HUD Strip -->
+      <div class="hud-sub" aria-label="Lives and progress">
+        <div class="hud-chip">
+          <span class="hud-label">LIVES</span>
+          <span id="hud-lives-val" class="lives-dots" aria-live="polite">●●●</span>
+          <span id="hud-shield-badge" class="shield-badge" hidden title="Energy Shield ready">🛡</span>
+        </div>
+        <div class="hud-chip">
+          <span class="hud-label">CUBES</span>
+          <span id="hud-cubes-val" class="hud-mini-val">0/15</span>
+        </div>
+        <div id="hud-combo-chip" class="hud-chip hud-combo" hidden>
+          <span id="hud-combo-val" class="hud-mini-val">🔥 2x</span>
+        </div>
+        <div class="hud-chip">
+          <span class="hud-label">HI</span>
+          <span id="hud-hi-val" class="hud-mini-val">0</span>
+        </div>
+      </div>
+
+      <!-- Floating Callout -->
+      <div id="callout-banner" class="callout-banner" aria-live="polite"></div>
+
+      <!-- Bottom Mobile Controls -->
+      <footer class="hud-controls" aria-label="Movement and trap controls">
+        <div class="dpad-hint" id="dpad-hint">Tap any cube, swipe, or use diamond pad</div>
+        <div class="controls-row">
+          <div class="diamond-pad" role="group" aria-label="Isometric hop controls">
+            <button class="pad-btn pad-ul" type="button" data-dir="UL" aria-label="Hop up-left">
+              <span class="pad-arrow">↖</span>
+            </button>
+            <button class="pad-btn pad-ur" type="button" data-dir="UR" aria-label="Hop up-right">
+              <span class="pad-arrow">↗</span>
+            </button>
+            <button class="pad-btn pad-dl" type="button" data-dir="DL" aria-label="Hop down-left">
+              <span class="pad-arrow">↙</span>
+            </button>
+            <button class="pad-btn pad-dr" type="button" data-dir="DR" aria-label="Hop down-right">
+              <span class="pad-arrow">↘</span>
+            </button>
+          </div>
+
+          <button
+            id="btn-trap"
+            class="trap-btn"
+            type="button"
+            aria-label="Drop leave-behind trap"
+          >
+            <span id="trap-icon" class="trap-icon">⚡</span>
+            <span class="trap-label">TRAP</span>
+            <span id="trap-count" class="trap-count">2/2</span>
+          </button>
+        </div>
+      </footer>
+
+      <!-- Loading Overlay -->
+      <div id="loading-overlay" class="loading-overlay" role="status" aria-live="polite">
+        <div class="loading-card">
+          <div class="qbert-badge">Q*BERT</div>
+          <h1>REMASTERED</h1>
+          <div class="progress-track">
+            <div id="loading-bar" class="progress-bar"></div>
+          </div>
+          <p id="loading-text" class="loading-text">Loading 3D arcade diorama…</p>
+        </div>
+      </div>
+
+      <!-- Native Modal Dialog (Main / Stages / Upgrades) -->
+      <dialog id="game-dialog" class="game-dialog" aria-labelledby="dialog-title">
+        <div class="dialog-inner">
+          <div id="view-main" class="dialog-view">
+            <p id="dialog-kicker" class="dialog-kicker">ARCADE CAMPAIGN</p>
+            <h1 id="dialog-title" class="dialog-title">Q*BERT REMASTERED</h1>
+            <p id="dialog-body" class="dialog-body">
+              Conquer 20 shaped stages across 5 worlds, deploy leave-behind traps, and upgrade Q*bert with Sparks.
+            </p>
+            <div id="dialog-stats" class="dialog-stats" hidden>
+              <div><span>SCORE</span><strong id="stat-score">0</strong></div>
+              <div><span>HIGH</span><strong id="stat-hi">0</strong></div>
+              <div><span>STAGE</span><strong id="stat-lvl">1-1</strong></div>
+            </div>
+            <div class="dialog-buttons">
+              <button id="dialog-primary" class="btn-primary" type="button" autofocus>
+                PLAY NOW
+              </button>
+              <div class="btn-pair">
+                <button id="btn-open-stages" class="btn-secondary" type="button">
+                  🗺 STAGES
+                </button>
+                <button id="btn-open-upgrades" class="btn-secondary" type="button">
+                  ⚡ UPGRADES (<span id="shop-sparks-pill">30</span>)
+                </button>
+              </div>
+              <button id="dialog-secondary" class="btn-secondary" type="button" hidden>
+                RESTART
+              </button>
+            </div>
+            <p class="dialog-controls-note">
+              Touch: Tap any cube, swipe, or use pad · Keys: Arrows/WASD · Space/T: Trap
+            </p>
+            <p class="credit-note">3D Diorama by dark_igorek (CC-BY-4.0)</p>
+          </div>
+
+          <!-- Stage Select View -->
+          <div id="view-stages" class="dialog-view" hidden>
+            <div class="view-header">
+              <button id="btn-stages-back" class="back-btn" type="button" aria-label="Back">←</button>
+              <h2>SELECT STAGE</h2>
+              <span class="sparks-chip">⚡ <strong id="stages-sparks">30</strong></span>
+            </div>
+            <div id="stages-grid" class="stages-grid" role="list"></div>
+          </div>
+
+          <!-- Upgrades & Traps Shop View -->
+          <div id="view-upgrades" class="dialog-view" hidden>
+            <div class="view-header">
+              <button id="btn-upgrades-back" class="back-btn" type="button" aria-label="Back">←</button>
+              <h2>TRAPS &amp; UPGRADES</h2>
+              <span class="sparks-chip">⚡ <strong id="upgrades-sparks">30</strong></span>
+            </div>
+            <div class="shop-scroll">
+              <p class="shop-section-title">LEAVE-BEHIND TRAPS</p>
+              <div id="traps-list" class="shop-list"></div>
+              <p class="shop-section-title">SUIT UPGRADES</p>
+              <div id="upgrades-list" class="shop-list"></div>
+            </div>
+          </div>
+        </div>
+      </dialog>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
